@@ -1,20 +1,16 @@
 server:
-  port: 9091
+  port: 9093
+  servlet:
+    context-path: /account-service
 
 spring:
   application:
-    name: customer-service
+    name: account-service
 
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost:8080/realms/bank-realm-Anigani
   datasource:
     url: jdbc:postgresql://localhost:5432/banking_db
     username: postgres
     password: postgres
-    driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
@@ -22,20 +18,19 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        jdbc:
-          time_zone: Asia/Kolkata
     open-in-view: false
 
-  jackson:
-    date-format: yyyy-MM-dd'T'HH:mm:ss   # ✅ Use ISO format for dates
-    serialization:
-      INDENT_OUTPUT: true                # Optional: pretty-print JSON
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/bank-realm-Anigani
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info
-  endpoint:
-    health:
-      show-details: always
+account:
+  defaults:
+    currency: INR
+    status: ACTIVE
+
+customer:
+  service:
+    url: http://localhost:9091/customer
