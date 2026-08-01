@@ -6,6 +6,7 @@ import org.springframework.cloud.client.discovery.simple.SimpleDiscoveryClientAu
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
 
+
 @EnableFeignClients
 @SpringBootApplication(exclude = {
 		SimpleDiscoveryClientAutoConfiguration.class

@@ -7,6 +7,7 @@ spring:
   application:
     name: account-service
 
+
   datasource:
     url: jdbc:postgresql://localhost:5432/banking_db
     username: postgres
@@ -33,4 +34,4 @@ account:
 
 customer:
   service:
-    url: http://localhost:9091/customer
+    url: http://localhost:9091/customer-service/customer

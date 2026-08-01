@@ -16,7 +16,7 @@ public class AccountNumberGenerator {
         this.accountRepository = accountRepository;
         this.sequenceRepository = sequenceRepository;
     }
-
+// account number generator
     @Transactional
     public String generate() {
         // get next long from sequence table
