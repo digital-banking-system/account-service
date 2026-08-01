@@ -34,4 +34,4 @@ account:
 
 customer:
   service:
-    url: http://localhost:9091/customer
+    url: http://localhost:9091/customer-service/customer
