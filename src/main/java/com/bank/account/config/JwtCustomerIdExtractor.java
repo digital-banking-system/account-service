@@ -15,6 +15,7 @@ public class JwtCustomerIdExtractor {
     // - realm role mappings etc.
     private final String claimName = "email";
 
+
     public String getEmail() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth == null || !(auth.getPrincipal() instanceof Jwt jwt)) {

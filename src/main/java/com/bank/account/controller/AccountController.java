@@ -79,4 +79,22 @@ String email = jwt.getClaimAsString("email");
         String email = jwt.getClaimAsString("email");
         accountService.delete(uuid, email);
     }
+    @GetMapping("/internal/get/{accountNumber}")
+    public AccountResponse getByAccountNumberInternal(
+            @PathVariable String accountNumber,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        // Token is already validated by Spring Security.
+        // We don't verify ownership here.
+        return accountService.getByAccountNumberInternal(accountNumber);
+    }
+
+    @PutMapping("/internal/update/{uuid}")
+    public AccountResponse internalUpdate(
+            @PathVariable UUID uuid,
+            @Valid @RequestBody UpdateAccountRequest req,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        return accountService.internalUpdate(uuid, req);
+    }
 }

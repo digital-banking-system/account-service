@@ -164,10 +164,22 @@ public class AccountService {
             throw new InvalidBalanceException(req.balance());
         }
 
-        account.setAccountType(req.accountType());
-        account.setBalance(req.balance());
-        account.setCurrency(req.currency());
-        account.setBranchCode(req.branchCode());
+        if (req.accountType() != null) {
+            account.setAccountType(req.accountType());
+        }
+
+        if (req.balance() != null) {
+            account.setBalance(req.balance());
+        }
+
+        if (req.currency() != null) {
+            account.setCurrency(req.currency());
+        }
+
+        if (req.branchCode() != null) {
+            account.setBranchCode(req.branchCode());
+        }
+
         account.setUpdatedAt(LocalDateTime.now());
 
         Account updated = accountRepository.save(account);
@@ -185,6 +197,56 @@ public class AccountService {
                 .orElseThrow(() -> new AccountNotFoundException(id));
 
         accountRepository.delete(account);
+    }
+    // ================= INTERNAL =================
+
+    public AccountResponse getByAccountNumberInternal(String accountNumber) {
+
+        Account account = accountRepository.findByAccountNumber(accountNumber)
+                .orElseThrow(() ->
+                        new AccountNotFoundException(
+                                UUID.nameUUIDFromBytes(accountNumber.getBytes())
+                        ));
+
+        return toResponse(account);
+    }
+    public AccountResponse internalUpdate(UUID id,
+                                  UpdateAccountRequest req) {
+
+        Account account = accountRepository.findById(id)
+                .orElseThrow(() -> new AccountNotFoundException(id));
+
+        if (req.balance() == null ||
+                req.balance().compareTo(BigDecimal.ZERO) < 0) {
+
+            throw new InvalidBalanceException(req.balance());
+        }
+
+//        account.setAccountType(req.accountType());
+//        account.setBalance(req.balance());
+//        account.setCurrency(req.currency());
+//        account.setBranchCode(req.branchCode());
+        if (req.accountType() != null) {
+            account.setAccountType(req.accountType());
+        }
+
+        if (req.balance() != null) {
+            account.setBalance(req.balance());
+        }
+
+        if (req.currency() != null) {
+            account.setCurrency(req.currency());
+        }
+
+        if (req.branchCode() != null) {
+            account.setBranchCode(req.branchCode());
+        }
+        account.setUpdatedAt(LocalDateTime.now());
+
+
+        Account updated = accountRepository.save(account);
+
+        return toResponse(updated);
     }
 
     // ================= MAPPER =================
